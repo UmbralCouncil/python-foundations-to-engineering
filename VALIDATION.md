@@ -10,7 +10,10 @@ Author checks, 2026-12-04:
 - The ARM64 guest derivation evaluates with its own native architecture; its
   runtime has not been boot-tested. Do not advertise ARM runtime certification.
 - Guest serial-console testing uses the real packaged QEMU runner with KVM,
-  checking the student login, Python version, course text and writable workspace.
+  checking student UID 1000, Python 3.14.10, course text, the real greeting
+  checker, read-only materials and loopback-only networking.
+- Saved work survives a guest restart after sync. The lesson explicitly teaches
+  this flush before exit because Studio currently stops guests abruptly.
 
 The pilot pins a coherent NixOS 26.11 and microvm-nix input set. The SDK's older
 26.05 guest failed early boot on the development host; the default microvm

@@ -23,7 +23,8 @@ Run commands inside the guest. You do not need to install host Python.
 
 Both x86_64-linux and aarch64-linux export their own architecture-correct guest
 runner. The VM uses 2 GiB RAM, two virtual CPUs and a 2 GiB persistent student
-home disk per lesson. KVM is required for normal Studio lab use. It runs an
+home disk per lesson. Save files and run sync before leaving a lab; reset
+discards its disk. KVM is required for normal Studio lab use. It runs an
 unprivileged student account, without sudo, host shares or external interfaces.
 Immutable materials include text lessons, exercises, static hints and reviewed
 solutions. The materials output can also be read outside the guest.
