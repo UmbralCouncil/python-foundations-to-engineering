@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "id": "python-foundations-to-engineering",
+  "version": "0.1.0",
+  "title": "Python: Foundations to Engineering — M01 Pilot",
+  "description": "Beginner pilot: computational thinking and first Python execution. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Two lessons, approximately four learning hours plus a two-hour module assessment.",
+  "requires": [],
+  "lessons": [
+    {
+      "id": "py-m01-l01",
+      "title": "Programming and algorithms",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. No prerequisites.",
+      "objectives": [
+        "Write and trace precise pseudocode on contrasting inputs.",
+        "Explain inputs, outputs and changing state."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "instructions",
+          "concept": "Instructions that another person can follow\n\nAn algorithm is an ordered set of precise instructions. A program expresses instructions in a language a computer can execute. You can design an algorithm without Python. Input is information supplied to a process; output is the result it produces. Read the full lesson before answering.",
+          "steps": [
+            "Read /opt/course/lessons/py-m01-l01.md with less. Then complete the first prediction on paper or in a text file.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l01.md"
+          ],
+          "prompt": "What is the name for an ordered, precise procedure? Submit the single term.",
+          "grader": "graders/py-m01-l01-instructions.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        },
+        {
+          "id": "trace",
+          "concept": "Predict state before running\n\nState is the information available at a particular point in a process. Trace instructions in order: later steps use the state left by earlier steps. Prediction is a reasoning activity, not a guessing game.",
+          "steps": [
+            "Trace the ticket example in the lesson for an initial count of 4. Record the count after each instruction before submitting.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l01.md"
+          ],
+          "prompt": "Starting at 4, add 2, then remove 1. What is the final count?",
+          "grader": "graders/py-m01-l01-trace.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        },
+        {
+          "id": "transfer",
+          "concept": "Explain and transfer\n\nA correct final number does not establish that an algorithm is clear. Complete the independent plan and two traces in the lesson. Use the static hints only after trying; a reviewer evaluates the explanation. The following short check records practice, not mastery.",
+          "steps": [
+            "Write your plan in ~/work/plan.txt using nano. Explain how an unclear instruction could cause different results.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l01.md"
+          ],
+          "prompt": "Does an algorithm have to be written in Python? Submit yes or no.",
+          "grader": "graders/py-m01-l01-transfer.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m01-l02",
+      "title": "The workspace and first execution",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m01-l01. Start from the supplied materials; this lesson has its own persistent disk.",
+      "objectives": [
+        "Run a saved Python script from the shell.",
+        "Locate and correct a syntax error, explaining the environment and diagnosis."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "environments",
+          "concept": "Know which tool receives your input\n\nThe shell launches programs and works with paths. Python evaluates Python instructions. A terminal displays interaction with either tool. The same terminal can host a shell and then Python, but the languages are different. Read the lesson for a complete walkthrough.",
+          "steps": [
+            "Read /opt/course/lessons/py-m01-l02.md. Run python3 --version in the shell, then python3. Type print(\"Hello\") at >>> and exit() to return.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l02.md"
+          ],
+          "prompt": "Which program evaluates Python statements: shell or interpreter?",
+          "grader": "graders/py-m01-l02-environments.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        },
+        {
+          "id": "save-run",
+          "concept": "Create and run your own script\n\nA script is a saved text file containing Python instructions. Saving and running are separate actions: Python reads the saved version, not an unsaved editor buffer. Use nano to create ~/work/hello.py as explained in the lesson.",
+          "steps": [
+            "Create hello.py, save it and run python3 ~/work/hello.py. Then run python3 /opt/course/tools/practice_check.py ~/work/hello.py. Submit the final practice token only if the check succeeds.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l02.md"
+          ],
+          "prompt": "What practice token does the local checker report? This is not an independent mastery grade.",
+          "grader": "graders/py-m01-l02-save-run.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        },
+        {
+          "id": "debug",
+          "concept": "Read an error and repair its cause\n\nAn error message identifies what Python could not do. A syntax error means the source cannot be parsed. Fixing one error is not proof that the program meets every requirement. Read the debugging and independent tasks before completing this check.",
+          "steps": [
+            "Copy /opt/course/exercises/broken.py to ~/work/broken.py. Run it, explain the error, repair it and rerun. Complete the independent delivery note in assessment.md for a reviewer.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m01-l02.md"
+          ],
+          "prompt": "What category of error does the original broken.py report: syntax or logic?",
+          "grader": "graders/py-m01-l02-debug.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        }
+      ]
+    }
+  ]
+}

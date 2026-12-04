@@ -1,0 +1,24 @@
+# Pilot validation record — 0.1.0
+
+Author checks, 2026-12-04:
+
+- Four Python unit tests pass locally and in the pinned Python 3.14 Nix check.
+  They cover equivalent valid greetings, plausible wrong programs, the
+  intentionally broken syntax exercise and course/material/answer alignment.
+- The actual Studio core schema validator accepts the two-lesson manifest.
+- The x86_64 course bundle and its runnable course-owned guest build successfully.
+- The ARM64 guest derivation evaluates with its own native architecture; its
+  runtime has not been boot-tested. Do not advertise ARM runtime certification.
+- Guest serial-console testing uses the real packaged QEMU runner with KVM,
+  checking the student login, Python version, course text and writable workspace.
+
+The pilot pins a coherent NixOS 26.11 and microvm-nix input set. The SDK's older
+26.05 guest failed early boot on the development host; the default microvm
+machine also encountered initrd process failures here. The pilot selects the
+SDK-supported Q35 machine for x86_64; ARM retains its platform default. No
+Studio schema/application changes or external networking were introduced.
+
+Engineering checks are not a learner study or completed native accessibility
+review. A facilitator still needs to observe a beginner and keyboard/screen-
+reader workflows before production-ready instructional claims. Studio task
+flags are formative only. The module's academic pass requires human review.

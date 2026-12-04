@@ -1,0 +1,9 @@
+Goal:
+Input and valid starting conditions:
+Numbered instructions:
+What changes after each instruction:
+When to stop:
+Expected output:
+Trace for first input:
+Trace for a contrasting input:
+One ambiguity I removed:
