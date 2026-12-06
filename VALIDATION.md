@@ -25,3 +25,17 @@ Engineering checks are not a learner study or completed native accessibility
 review. A facilitator still needs to observe a beginner and keyboard/screen-
 reader workflows before production-ready instructional claims. Studio task
 flags are formative only. The module's academic pass requires human review.
+
+## 0.1.1 guest shell update — 2026-12-05
+
+- The x86_64 course bundle builds locally with zsh as the student's login
+  shell and Starship enabled through the guest's system configuration.
+- A fresh QEMU/KVM guest boot in a temporary state directory reaches the
+  Starship prompt without the zsh first-run setup menu. The guest reports
+  `/run/current-system/sw/bin/zsh` as `$SHELL` and resolves `starship` from
+  `/run/current-system/sw/bin/starship`.
+- The prompt emits its Nerd Font directory symbol and success arrow over the
+  serial console. Studio's terminal font renders those symbols on the host.
+- The four Python unit tests still pass. This change does not alter exercises,
+  graders, the VM network policy, or the persistent student-home design.
+- ARM64 still requires its own runtime boot test.

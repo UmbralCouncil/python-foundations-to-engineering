@@ -22,14 +22,27 @@
             isNormalUser = true;
             password = "";
             home = "/home/student";
+            shell = pkgs.zsh;
           };
           services.getty.autologinUser = "student";
           security.sudo.enable = false;
+          programs.zsh.enable = true;
+          programs.starship = {
+            enable = true;
+            enableBashIntegration = false;
+            settings = {
+              add_newline = false;
+              format = "$username$hostname $directory$git_branch$python $character";
+              username = { show_always = true; format = "[$user]($style)"; style_user = "bold purple"; };
+              hostname = { ssh_only = false; format = "[@$hostname]($style)"; style = "bold cyan"; };
+              directory = { format = "[󰉋 $path]($style)"; style = "bold blue"; truncation_length = 3; };
+              git_branch = { format = " [ $branch]($style)"; style = "bold purple"; };
+              python = { format = " [󰌠 $version]($style)"; style = "bold yellow"; };
+              character = { success_symbol = "[❯](bold green)"; error_symbol = "[❯](bold red)"; };
+            };
+          };
           environment.systemPackages = with pkgs; [ python314 nano less coreutils bashInteractive ];
-          environment.etc."profile.local".text = ''
-            export PS1='student@python-pilot:\w$ '
-            export PAGER=less
-          '';
+          environment.variables.PAGER = "less";
           systemd.services.pilot-workspace = {
             wantedBy = [ "multi-user.target" ];
             before = [ "getty@tty1.service" "serial-getty@ttyS0.service" ];
@@ -38,6 +51,9 @@
             script = ''
               chown student:users /home/student
               install -d -m 0755 -o student -g users /home/student/work
+              if [ ! -e /home/student/.zshrc ]; then
+                install -m 0644 -o student -g users /dev/null /home/student/.zshrc
+              fi
             '';
           };
           systemd.tmpfiles.rules = [ "L+ /opt/course - - - - ${self.packages.${system}.materials}" ];
@@ -62,7 +78,7 @@
           cp -R ${./tools} $out/tools
           cp ${./assessment.md} $out/assessment.md
         '';
-        umbra-course = pkgs.runCommand "python-foundations-to-engineering-0.1.0" {} ''
+        umbra-course = pkgs.runCommand "python-foundations-to-engineering-0.1.1" {} ''
           mkdir -p $out/bin $out/graders
           cp ${./manifest.json} $out/manifest.json
           cp ${./graders}/*.key $out/graders/

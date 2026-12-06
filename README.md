@@ -1,7 +1,7 @@
 # Python: Foundations to Engineering — M01 pilot
 
 This public Course SDK bundle is the first two lessons of the planned sixty-
-lesson course, not the complete program. Version 0.1.0 has no prerequisite
+lesson course, not the complete program. Version 0.1.1 has no prerequisite
 course and requires no AI. It covers computational thinking and first Python
 execution, with a separately reviewed module assessment. It adds no Studio
 application code and is distributed independently from Studio's built-in Core.
@@ -15,9 +15,9 @@ nix flake check
 nix build .#umbra-course
 ```
 
-In Studio 0.2.4 or later, use the course Store to refresh the approved registry
+In Studio, use the Course Store in Classic Studio to refresh the approved registry
 and install the Python M01 pilot. Alternatively use its public flake reference
-in the custom course installation field. Start it from Training tracks. The
+in the custom course installation field. Start it from Course Labs. The
 first lesson's opening task points to its full text inside /opt/course/lessons.
 Run commands inside the guest. You do not need to install host Python.
 
@@ -26,6 +26,8 @@ runner. The VM uses 2 GiB RAM, two virtual CPUs and a 2 GiB persistent student
 home disk per lesson. Save files and run sync before leaving a lab; reset
 discards its disk. KVM is required for normal Studio lab use. It runs an
 unprivileged student account, without sudo, host shares or external interfaces.
+The guest logs in to zsh with a Starship prompt; Studio's terminal supplies a
+Nerd Font for the prompt symbols. Existing student home disks are preserved.
 Immutable materials include text lessons, exercises, static hints and reviewed
 solutions. The materials output can also be read outside the guest.
 

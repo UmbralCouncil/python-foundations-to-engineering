@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "python-foundations-to-engineering",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "Python: Foundations to Engineering — M01 Pilot",
   "description": "Beginner pilot: computational thinking and first Python execution. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Two lessons, approximately four learning hours plus a two-hour module assessment.",
   "requires": [],
