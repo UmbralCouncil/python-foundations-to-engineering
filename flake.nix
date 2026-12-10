@@ -1,5 +1,5 @@
 {
-  description = "Python: Foundations to Engineering — beginner M01 pilot";
+  description = "Python: Foundations to Engineering — M01 development build";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.microvm = {
     url = "github:astro/microvm.nix";
@@ -76,9 +76,10 @@
           cp -R ${./exercises} $out/exercises
           cp -R ${./solutions} $out/solutions
           cp -R ${./tools} $out/tools
+          cp -R ${./review} $out/review
           cp ${./assessment.md} $out/assessment.md
         '';
-        umbra-course = pkgs.runCommand "python-foundations-to-engineering-0.1.1" {} ''
+        umbra-course = pkgs.runCommand "python-foundations-to-engineering-0.1.2-dev" {} ''
           mkdir -p $out/bin $out/graders
           cp ${./manifest.json} $out/manifest.json
           cp ${./graders}/*.key $out/graders/

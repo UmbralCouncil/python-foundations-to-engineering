@@ -1,0 +1,96 @@
+# Module authoring and validation standard
+
+M01 is the reference pattern for subsequent modules. This standard makes its
+required parts and release evidence explicit. It does **not** declare M01
+production complete; the readiness record below tracks outstanding platform,
+accessibility and learner validation. Keep the authoritative 60 lesson IDs and
+120 objective IDs from the UmbraStudio curriculum blueprint.
+
+## Two separate signoffs
+
+**Content signoff** is granted per objective only when a learner can learn the
+concept from authored material, see a correct explained demonstration, attempt
+guided and independent work, diagnose a plausible error, obtain static help,
+and compare work with a verified solution or scoring anchor. Every objective
+must be sampled by a meaningful module gate. Reviewers check explanation
+accuracy, first-use terminology, accessibility of code/text and assessment
+alignment. A title, objective sentence or task token is not content signoff.
+
+**Platform signoff** is granted per objective only when the shipped course can
+deliver that material, execute the exercise, preserve work, provide useful
+feedback, collect objective evidence, support retakes and recovery, and show
+progress accurately without AI. A lesson viewer or a MicroVM launch alone is
+not platform signoff. Both signoffs are required before a module can be marked
+complete or used to unlock the next module academically.
+
+## Required module package
+
+For each module `MNN`, author and review:
+
+1. A module overview with prerequisite retrieval, objectives, workload and
+   practical outcome.
+2. One substantive lesson file for each canonical lesson ID. Each file has
+   objectives, first-use terminology, concise and expanded explanations,
+   predicted and observed demonstrations with runnable code where applicable,
+   guided practice, an independent changed task, analysis/debugging, knowledge
+   checks, misconceptions, static hints, completion criteria and related work.
+3. Exercise inputs, fixtures and reference solutions. Every coding exercise
+   has at least one verified solution, a plausible wrong variant and cases that
+   distinguish them. Noncoding exercises have reviewed example evidence and
+   scoring anchors.
+4. An independent module assessment, mapped to every objective ID, with public
+   criteria, a changed variant for reassessment, critical checks, scoring
+   anchors and a reviewer record. It includes retained prerequisite evidence
+   when the blueprint requires it.
+5. A local no-AI feedback route. Automated code checks explain their limits;
+   they never award reasoning or independence credit merely from a token.
+6. Tests that execute demonstrations, reference code, relevant boundary and
+   failure cases, plus a bundle validation that confirms all materials actually
+   reach the guest. Record the exact Python/tool versions used.
+7. Separate content and platform acceptance records, including accessibility
+   and disconnected operation. No production claim precedes those records.
+
+## M01 reference mapping
+
+| Objective | Teaching | Exercise and expected evidence | Assessment and checker |
+| --- | --- | --- | --- |
+| py-m01-l01-o1 | `lessons/py-m01-l01.md` precision and termination | Independent numbered plan with explicit inputs/assumptions/stop | `assessment.md` `plan.md`; human rubric; static worked plan in `solutions/m01_reference` |
+| py-m01-l01-o2 | Same lesson's state table and contrasting inputs | Two state traces and ambiguity repair | `assessment.md` `plan.md`; human rubric; reviewed reference traces |
+| py-m01-l02-o1 | `lessons/py-m01-l02.md` shell, editor, REPL and script walkthrough | Saved `delivery.py`, changed `delivery-revised.py`, prediction/observation | `tools/m01_check.py` checks code behavior; reviewer checks independence/explanation |
+| py-m01-l02-o2 | Same lesson's supplied syntax error and repair walkthrough | `broken.py`, `diagnosis.md`, `environments.md` | Code checker verifies repaired behavior; reviewer checks file/line/category/cause and tool distinctions |
+
+M01 ships three distinct kinds of evidence: six Studio text flags for formative
+practice, a guest-side behavior check for saved code, and a published objective
+rubric for independent review. They are recorded separately. The reviewer
+template is in `review/m01-review-template.md`; the complete worked example is
+in `solutions/m01_reference/`, intended for practice review after an attempt.
+
+## Validation sequence for each module
+
+1. Check the canonical ID/objective inventory and prerequisites against the
+   blueprint. Reject an objective with no taught explanation or assessment.
+2. Run the module's reference and faulty variants under the pinned Python guest
+   environment. Verify failure messages identify the actual problem and that
+   alternate valid implementations are accepted.
+3. Run the complete Nix flake check and build the course bundle; inspect the
+   built materials, not just source files. Boot a fresh guest on each supported
+   architecture before claiming runtime support.
+4. Complete the module with network disconnected and no AI model installed.
+   Check study, practice, independent evidence, feedback, remediation, resume,
+   reset and export/review routes.
+5. Have an independent content reviewer score sample correct and faulty work.
+   Have keyboard-only and screen-reader learners exercise the required path;
+   record access problems, workload and comprehension evidence.
+6. Sign the content and platform columns separately. A failed mandatory check
+   keeps the module in development; author the next module only after the
+   required validation for this one is complete.
+
+## M01 readiness record (2026-12-10)
+
+| Axis | Verified here | Still required before production signoff |
+| --- | --- | --- |
+| Content | Two substantive lessons; objective-aligned assessment brief; written/reference examples; code checker positive/faulty tests | Independent academic review of prose, examples and rubrics; beginner comprehension pilot; calibrated scoring on real work |
+| Platform | Course SDK build and fresh x86_64 guest run; local offline script checks as UID 1000; text-only static help | Objective evidence/submission and retake record in Studio or an approved private workflow; full keyboard/Orca path; ARM64 runtime test |
+
+The M01 package may serve as an *engineering template* now. It becomes the
+production reference module only after both readiness columns are signed.

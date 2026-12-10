@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "python-foundations-to-engineering",
-  "version": "0.1.1",
+  "version": "0.1.2-dev",
   "title": "Python: Foundations to Engineering — M01 Pilot",
-  "description": "Beginner pilot: computational thinking and first Python execution. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Two lessons, approximately four learning hours plus a two-hour module assessment.",
+  "description": "Development build of M01: computational thinking and first Python execution. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Two lessons, approximately four learning hours plus a two-hour module assessment.",
   "requires": [],
   "lessons": [
     {
@@ -11,8 +11,8 @@
       "title": "Programming and algorithms",
       "overview": "Beginner • approximately two hours, including practice. No AI required. No prerequisites.",
       "objectives": [
-        "Write and trace precise pseudocode on contrasting inputs.",
-        "Explain inputs, outputs and changing state."
+        "Write unambiguous pseudocode with a termination condition.",
+        "Trace a sequence and identify its changing state."
       ],
       "vm": {
         "base": "debian-lab",
@@ -74,8 +74,8 @@
       "title": "The workspace and first execution",
       "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m01-l01. Start from the supplied materials; this lesson has its own persistent disk.",
       "objectives": [
-        "Run a saved Python script from the shell.",
-        "Locate and correct a syntax error, explaining the environment and diagnosis."
+        "Run a saved script from the correct directory.",
+        "Identify the location and category of a reported syntax error."
       ],
       "vm": {
         "base": "debian-lab",
@@ -119,7 +119,7 @@
           "id": "debug",
           "concept": "Read an error and repair its cause\n\nAn error message identifies what Python could not do. A syntax error means the source cannot be parsed. Fixing one error is not proof that the program meets every requirement. Read the debugging and independent tasks before completing this check.",
           "steps": [
-            "Copy /opt/course/exercises/broken.py to ~/work/broken.py. Run it, explain the error, repair it and rerun. Complete the independent delivery note in assessment.md for a reviewer.",
+            "Copy /opt/course/exercises/broken.py to ~/work/broken.py. Run it, explain the error, repair it and rerun. Complete the independent files in /opt/course/assessment.md for a reviewer.",
             "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
           ],
           "commands": [

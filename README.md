@@ -1,7 +1,8 @@
 # Python: Foundations to Engineering — M01 pilot
 
 This public Course SDK bundle is the first two lessons of the planned sixty-
-lesson course, not the complete program. Version 0.1.1 has no prerequisite
+lesson course, not the complete program. The published registry pins version
+0.1.1; this worktree is an unpublished 0.1.2-dev M01 validation build. It has no prerequisite
 course and requires no AI. It covers computational thinking and first Python
 execution, with a separately reviewed module assessment. It adds no Studio
 application code and is distributed independently from Studio's built-in Core.
@@ -36,7 +37,10 @@ solutions. The materials output can also be read outside the guest.
 Studio schema-v1 compares short text answers; the six task flags are formative
 practice only. The guest's narrow greeting checker checks real saved code, but
 is not a secure grader. Academic completion requires the artifacts and human
-review in assessment.md. The platform has no automatic project submission or
+review in assessment.md. The development build also includes an offline M01
+code checker for saved assessment scripts, a worked reference set and an
+objective review template. That checker verifies behavior only; it cannot
+score the learner's plan, reasoning or independence. The platform has no automatic project submission or
 rubric record. No credential or independently verified mastery is claimed by
 finishing the Studio task list. Progress ranks/attempt limits are platform
 behavior, not the pilot's academic grading policy. One hundred attempts is the
@@ -45,6 +49,9 @@ schema maximum; a facilitator must support further practice if it is reached.
 Learner and native accessibility pilots are still required before declaring
 this production-ready instruction. This release is a usable engineering pilot.
 See VALIDATION.md for exactly which runtime and build checks were performed.
+The [module authoring standard](docs/MODULE_AUTHORING_STANDARD.md) records the
+content and platform signoffs required before M01 can become the production
+reference for later modules.
 
 ## Development
 
