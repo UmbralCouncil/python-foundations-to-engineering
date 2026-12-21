@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "python-foundations-to-engineering",
   "version": "0.1.2-dev",
-  "title": "Python: Foundations to Engineering — M01 Pilot",
-  "description": "Development build of M01: computational thinking and first Python execution. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Two lessons, approximately four learning hours plus a two-hour module assessment.",
+  "title": "Python: Foundations to Engineering — M01–M02 Pilot",
+  "description": "Development build of M01–M02: computational thinking, first Python execution, values/types, expressions and text. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Five lessons, approximately ten learning hours plus two module assessments.",
   "requires": [],
   "lessons": [
     {
@@ -128,6 +128,195 @@
           "prompt": "What category of error does the original broken.py report: syntax or logic?",
           "grader": "graders/py-m01-l02-debug.key",
           "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m02-l01",
+      "title": "Values, names and types",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m01-l02.",
+      "objectives": [
+        "Predict the value and type after rebinding.",
+        "Choose an appropriate basic type for a stated value."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "rebinding",
+          "concept": "Names refer to values, rebindably\n\nAssignment binds a name to the evaluated right-hand value. Rebinding one name does not move another name bound to an earlier value. Read the full lesson before answering.",
+          "steps": [
+            "Read /opt/course/lessons/py-m02-l01.md with less. Predict in the REPL, then check with type(x).__name__.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l01.md"
+          ],
+          "prompt": "x = 4, then y = x, then x = 9. What is y?",
+          "grader": "graders/py-m02-l01-rebinding.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "types",
+          "concept": "Choose a type by meaning\n\nint for whole counts, float for fractional measurement, str for text, bool for yes/no, NoneType for no value yet. Read the lesson's measurement example.",
+          "steps": [
+            "Create ~/work/measurements.py with one named value of each type, in int/float/str/bool/NoneType print order.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l01.md"
+          ],
+          "prompt": "Which type fits a whole-number parcel count: int or str?",
+          "grader": "graders/py-m02-l01-types.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "none",
+          "concept": "None is its own value\n\nNone deliberately denotes no value yet. Its type name is NoneType, not text and not zero.",
+          "steps": [
+            "In the REPL, bind a name to None and inspect type(...).__name__.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l01.md"
+          ],
+          "prompt": "What single type name does type(None).__name__ give?",
+          "grader": "graders/py-m02-l01-none.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m02-l02",
+      "title": "Expressions and numeric reasoning",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m02-l01.",
+      "objectives": [
+        "Evaluate expressions with documented order of operations.",
+        "Explain an observed floating-point discrepancy."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "precedence",
+          "concept": "Order of operations\n\nParentheses first, then **, then *, /, //, % left to right, then +, - left to right. Multiplication binds tighter than addition.",
+          "steps": [
+            "Read /opt/course/lessons/py-m02-l02.md with less. Predict by hand before evaluating in the REPL.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l02.md"
+          ],
+          "prompt": "Evaluate 2 + 3 * 4.",
+          "grader": "graders/py-m02-l02-precedence.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "floordiv",
+          "concept": "True division versus floor division\n\n/ gives a float; // divides and floors toward negative infinity. Read the converter example and its // defect before answering.",
+          "steps": [
+            "Copy /opt/course/exercises/m02_broken.py to ~/work/broken.py, run it, predict the correct output, then repair it.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l02.md"
+          ],
+          "prompt": "Evaluate 17 // 5.",
+          "grader": "graders/py-m02-l02-floordiv.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "float",
+          "concept": "Binary floating-point storage\n\nMost decimal fractions have no exact binary form, so nearby floats can make 0.1 + 0.2 differ from stored 0.3.",
+          "steps": [
+            "Evaluate 0.1 + 0.2 and the equality in the REPL; write the reason in your notes before submitting.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l02.md"
+          ],
+          "prompt": "Is 0.1 + 0.2 == 0.3 true or false in Python?",
+          "grader": "graders/py-m02-l02-float.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m02-l03",
+      "title": "Text and interaction",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m02-l02. The M02 assessment is done in this lesson's VM.",
+      "objectives": [
+        "Transform and format strings without changing the original.",
+        "Convert valid textual input and identify invalid conversion behavior."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "slice",
+          "concept": "Slices exclude the stop index\n\ntext[start:stop] takes indices start up to but not including stop. Negative indices count from the end.",
+          "steps": [
+            "Read /opt/course/lessons/py-m02-l03.md with less. Write indices above the characters before predicting.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l03.md"
+          ],
+          "prompt": "What is \"Ana Maria\"[0:3]?",
+          "grader": "graders/py-m02-l03-slice.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "conversion",
+          "concept": "Convert text by meaning, not appearance\n\ninput() always returns str. int(\"90\") is the number 90; invalid text raises ValueError at runtime.",
+          "steps": [
+            "Build ~/work/card.py per the lesson: slice a first name, int() the minutes text, print the three card lines.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l03.md"
+          ],
+          "prompt": "Evaluate int(\"90\") + 15.",
+          "grader": "graders/py-m02-l03-conversion.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        },
+        {
+          "id": "upper",
+          "concept": "String methods return new strings\n\nupper() returns a new uppercase string; the original is unchanged unless rebound (immutability).",
+          "steps": [
+            "In the REPL, bind s = \"ana\", evaluate s.upper(), then evaluate s again unchanged.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m02-l03.md"
+          ],
+          "prompt": "What does \"ana\".upper() return?",
+          "grader": "graders/py-m02-l03-upper.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
           "attempts": 100
         }
       ]

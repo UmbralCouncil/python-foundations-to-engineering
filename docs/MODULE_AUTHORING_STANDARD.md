@@ -65,6 +65,25 @@ rubric for independent review. They are recorded separately. The reviewer
 template is in `review/m01-review-template.md`; the complete worked example is
 in `solutions/m01_reference/`, intended for practice review after an attempt.
 
+## M02 reference mapping
+
+M02 (values/names/types, expressions, text) follows the same pattern with
+three lessons and six objectives; its assessment is in the third lesson's VM.
+
+| Objective | Teaching | Exercise and expected evidence | Assessment and checker |
+| --- | --- | --- | --- |
+| py-m02-l01-o1 | `lessons/py-m02-l01.md` rebinding and name/label model | REPL predict-then-inspect; `measurements.py` with a rebinding trace | `assessment-m02.md` trace + human rubric |
+| py-m02-l01-o2 | Same lesson's type-choice table | Five typed measurements with justifications | Checker verifies the five type lines; reviewer checks fit-to-meaning |
+| py-m02-l02-o1 | `lessons/py-m02-l02.md` precedence, `/` vs `//`, rounding policy | Own converter + revised input; repaired `m02_broken.py` | `tools/m02_check.py` verifies the cm→m relationship |
+| py-m02-l02-o2 | Same lesson's binary-float section | Observed `0.1 + 0.2` discrepancy explained | Human rubric on `explanations.md` |
+| py-m02-l03-o1 | `lessons/py-m02-l03.md` slices, immutability, f-strings | Information-card script with slice trace | Checker verifies card format; reviewer checks the untouched original in source |
+| py-m02-l03-o2 | Same lesson's conversion/`ValueError` section | Card minutes via `int(...)`; invalid-input prediction | Checker verifies converted output; reviewer checks failure explanation |
+
+M02's worked reference is in `solutions/m02_reference/` (practice after an
+attempt only), its review template in `review/m02-review-template.md`, and its
+defect fixture in `exercises/m02_broken.py` (a logic defect that runs but
+answers wrongly, complementing M01's syntax fixture).
+
 ## Validation sequence for each module
 
 1. Check the canonical ID/objective inventory and prerequisites against the
@@ -91,6 +110,8 @@ in `solutions/m01_reference/`, intended for practice review after an attempt.
 | --- | --- | --- |
 | Content | Two substantive lessons; objective-aligned assessment brief; written/reference examples; code checker positive/faulty tests | Independent academic review of prose, examples and rubrics; beginner comprehension pilot; calibrated scoring on real work |
 | Platform | Course SDK build and fresh x86_64 guest run; local offline script checks as UID 1000; text-only static help | Objective evidence/submission and retake record in Studio or an approved private workflow; full keyboard/Orca path; ARM64 runtime test |
+| M02 content (2026-12-21) | Three substantive lessons (py-m02-l01..l03); objective-aligned `assessment-m02.md`; `tools/m02_check.py` positive/faulty/timeout/symlink tests; reference portfolio passing behavior checks | Independent academic review; beginner comprehension pilot; calibrated scoring — same outstanding gates as M01 |
+| M02 platform (2026-12-21) | Manifest now carries five lessons/fifteen formative tasks; materials derivation includes `assessment-m02.md`; python test suite covers M02 contract | Fresh-guest bundle/boot revalidation for the M02 materials and ARM64 runtime test still required before production signoff |
 
 The M01 package may serve as an *engineering template* now. It becomes the
 production reference module only after both readiness columns are signed.

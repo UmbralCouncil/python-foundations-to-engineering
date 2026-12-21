@@ -78,6 +78,7 @@
           cp -R ${./tools} $out/tools
           cp -R ${./review} $out/review
           cp ${./assessment.md} $out/assessment.md
+          cp ${./assessment-m02.md} $out/assessment-m02.md
         '';
         umbra-course = pkgs.runCommand "python-foundations-to-engineering-0.1.2-dev" {} ''
           mkdir -p $out/bin $out/graders

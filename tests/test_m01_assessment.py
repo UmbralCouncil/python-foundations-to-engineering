@@ -98,7 +98,8 @@ class M01AssessmentTests(unittest.TestCase):
                 "Identify the location and category of a reported syntax error.",
             ],
         }
-        self.assertEqual({lesson["id"]: lesson["objectives"] for lesson in manifest["lessons"]}, expected)
+        self.assertEqual({lesson["id"]: lesson["objectives"] for lesson in manifest["lessons"]
+                          if lesson["id"].startswith("py-m01")}, expected)
 
 
 if __name__ == "__main__":

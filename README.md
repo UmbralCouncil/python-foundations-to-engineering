@@ -1,10 +1,12 @@
-# Python: Foundations to Engineering — M01 pilot
+# Python: Foundations to Engineering — M01–M02 pilot
 
-This public Course SDK bundle is the first two lessons of the planned sixty-
-lesson course, not the complete program. The published registry pins version
-0.1.1; this worktree is an unpublished 0.1.2-dev M01 validation build. It has no prerequisite
-course and requires no AI. It covers computational thinking and first Python
-execution, with a separately reviewed module assessment. It adds no Studio
+This public Course SDK bundle is the first five lessons (M01 and M02) of the
+planned sixty-lesson course, not the complete program. The published registry
+pins version 0.1.1 (M01 only); this worktree is an unpublished 0.1.2-dev
+validation build. It has no prerequisite
+course and requires no AI. It covers computational thinking, first Python
+execution, values/types, expressions and text, with separately reviewed module
+assessments. It adds no Studio
 application code and is distributed independently from Studio's built-in Core.
 
 ## Build and install
@@ -16,11 +18,19 @@ nix flake check
 nix build .#umbra-course
 ```
 
-In Studio, use the Course Store in Classic Studio to refresh the approved registry
-and install the Python M01 pilot. Alternatively use its public flake reference
-in the custom course installation field. Start it from Course Labs. The
-first lesson's opening task points to its full text inside /opt/course/lessons.
-Run commands inside the guest. You do not need to install host Python.
+In Studio, use the Course Store to refresh the approved registry and install
+the Python pilot, then start it from Courses. The approved registry (UmbraOS)
+still pins 0.1.1 (M01 only); this 0.1.2-dev worktree is not yet in the catalog —
+Studio's store installs only catalog entries, matched by course id, and
+re-validates the built bundle's manifest before registering it. For local
+development testing against the real store flow, point Studio at a local
+registry with `UMBRA_COURSE_REGISTRY_FLAKE` set to a flake reference whose
+`registry.json` entry for `python-foundations-to-engineering` has a `flake`
+reference to this checkout (Studio appends `#umbra-course` when the reference
+has no `#`). See VALIDATION.md for the verified install/launch checks and the
+remaining publishing steps. The first lesson's opening task points to its full
+text inside /opt/course/lessons. Run commands inside the guest. You do not
+need to install host Python.
 
 Both x86_64-linux and aarch64-linux export their own architecture-correct guest
 runner. The VM uses 2 GiB RAM, two virtual CPUs and a 2 GiB persistent student

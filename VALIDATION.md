@@ -65,3 +65,81 @@ Independent academic review, a learner pilot, keyboard/Orca assessment flow,
 an approved submission/evidence workflow and ARM64 runtime testing remain.
 The public UmbraOS course registry still pins 0.1.1; this development build is
 not presented as the complete module or course.
+
+## 0.1.2-dev M02 authoring — 2026-12-21
+
+- Module M02 is authored following the M01 pattern: three lessons
+  (`py-m02-l01` values/names/types, `py-m02-l02` expressions/numeric
+  reasoning, `py-m02-l03` text/interaction), six objectives, nine formative
+  Studio tasks with grader keys, a logic-defect exercise
+  (`exercises/m02_broken.py`, `//` instead of `/`), worked solutions and a
+  complete reference portfolio (`solutions/m02.md`,
+  `solutions/m02_reference/`).
+- `assessment-m02.md` defines eight independent artifacts mapped to all six
+  objectives; `review/m02-review-template.md` records the human review.
+  `tools/m02_check.py` verifies saved-code behavior only (five typed
+  measurement lines, the cm→m relationship with a changed revised input, the
+  card slice/conversion/upper-case contract, and repair of the logic defect),
+  with timeout/output limits and symlink rejection.
+- Twenty-one Python unit tests pass locally (M01's twelve plus nine M02
+  tests covering independent variants, the floor-division defect, wrong
+  types, unchanged revised input, non-termination, symlink rejection,
+  review-contract/objective alignment, and the shipped reference portfolio;
+  two further store-contract tests were added after the store-flow audit
+  below, for twenty-three in total).
+  Lesson snippet claims (precedence, floor division, float discrepancy,
+  slices, conversions) were re-derived and checked against the interpreter.
+- `nix flake check --offline --no-write-lock-file` passes on x86_64 (the
+  check derivation runs the full Python suite in the pinned Python 3.14).
+  `nix build .#umbra-course` and `.#materials` succeed offline; the built
+  bundle carries a five-lesson manifest and fifteen grader keys, and the
+  built materials contain all three M02 lessons, `assessment-m02.md`, and
+  both checkers. The materials derivation now copies `assessment-m02.md`
+  explicitly; new files must be git-tracked (`git add -N` suffices) for the
+  flake to see them.
+- Not done here: ARM64 runtime testing, independent academic review of the
+  new prose/rubrics, and any learner or accessibility pilot. M02 has the
+  same outstanding production gates as M01; the registry still pins 0.1.1
+  and this remains a pilot. (A fresh five-lesson guest boot is recorded in
+  the store-flow audit below.)
+
+## Store-flow compatibility audit — 2026-12-21
+
+Verified against UmbraStudio's current Electron course-store flow
+(`crates/umbra-gui/src/studio_services.rs`, `electron_backend.rs`;
+`crates/umbra-core/src/manifest.rs`):
+
+- The store installs only approved-catalog entries, builds
+  `<entry.flake>#umbra-course` (appended when the reference has no `#`),
+  re-validates the built `manifest.json` (schema 1, ≤2 MiB, structural
+  limits) with umbra-core's `validate_manifest`/`summarize`, requires the
+  manifest id to match the catalog id, and registers the course only if
+  `bin/microvm-run` exists and the id is GC-root-safe. Launch re-validates,
+  treats sequential task completion as the lesson gate, and grading reads
+  each task's key from inside the bundle by trimmed case-insensitive
+  comparison. There is no custom-flake installation field in the current
+  Electron UI (the README claim to that effect was stale and has been
+  corrected).
+- The built bundle (built with Studio's exact nix invocation,
+  `.#umbra-course`, `--no-link --print-out-paths`) passes Studio's own
+  `validate_manifest` and `summarize`: 5 lessons, 15 tasks, 18,352-byte
+  manifest, `debian-lab` available, `bin/microvm-run` present, and all 15
+  grader keys present and non-empty inside the bundle. The temporary Rust
+  integration test used for this was removed afterwards; UmbraStudio's tree
+  is unchanged. A grading simulation over all 15 keys (trimmed,
+  case-insensitive) passes. `tests/test_store_contract.py` now pins this
+  contract in-repo (23 Python tests pass in total).
+- Launch path verified on x86_64/KVM: a fresh guest boots from the new
+  bundle to the student autologin and Starship prompt, creates its
+  per-lesson `student-home.img`, and inside the guest `/opt/course`
+  contains all five lessons, both checkers, and `assessment-m02.md`;
+  `m02_check.py` passes all nine checks against the shipped reference
+  portfolio in-guest.
+- Remaining publishing steps (not done here, by design): commit and push
+  this repository, then update the UmbraOS `course-registry.json` entry
+  (`python-foundations-to-engineering`: new commit flake reference, version
+  `0.1.2-dev` → release version, title/description for five lessons). Until
+  then the store installs the pinned 0.1.1 M01-only bundle. For local
+  end-to-end store testing before publishing, set
+  `UMBRA_COURSE_REGISTRY_FLAKE` to a flake whose `registry.json` entry for
+  this course id carries a `flake` reference to this checkout.
