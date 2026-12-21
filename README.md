@@ -2,8 +2,8 @@
 
 This public Course SDK bundle is the first eight lessons (M01–M03) of the
 planned sixty-lesson course, not the complete program. The published registry
-pins M01–M02 as a pilot (0.1.2-dev at f43bd40); M03 in this worktree is
-unpublished until the registry pin is updated to include it. It has no prerequisite
+pins M01–M03 as a pilot (0.1.2-dev at fdda7dc); later worktree changes are
+unpublished until the registry pin is updated. It has no prerequisite
 course and requires no AI. It covers computational thinking, first Python
 execution, values/types, expressions, text, decisions, loops and debugging,
 with separately reviewed module
@@ -23,7 +23,7 @@ In Studio, use the Course Store to refresh the approved registry and install
 the Python pilot, then start it from Courses. Studio's store installs only
 catalog entries, matched by course id, and re-validates the built bundle's
 manifest before registering it; the UmbraOS registry currently pins 0.1.2-dev
-(commit f43bd40). For local development testing against the real store flow,
+(commit fdda7dc). For local development testing against the real store flow,
 point Studio at a local registry with `UMBRA_COURSE_REGISTRY_FLAKE` set to a
 flake reference whose `registry.json` entry for
 `python-foundations-to-engineering` has a `flake` reference to this checkout

@@ -182,3 +182,9 @@ Verified against UmbraStudio's current Electron course-store flow
   inside the guest `m03_check.py` passes all 11 checks on the reference
   portfolio. ARM64 runtime testing, independent academic review, and
   learner/accessibility pilots remain outstanding, as for M01/M02.
+
+- Publishing completed for M03 after the section above: committed and
+  pushed as `fdda7dc`, UmbraOS registry updated to that commit and pushed;
+  building the published registry entry's flake reference reproduces the
+  identical store path as the local build (8 lessons, 24 tasks). This
+  docs-only follow-up does not change the bundle, so the pin stays accurate.
