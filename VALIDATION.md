@@ -135,11 +135,15 @@ Verified against UmbraStudio's current Electron course-store flow
   contains all five lessons, both checkers, and `assessment-m02.md`;
   `m02_check.py` passes all nine checks against the shipped reference
   portfolio in-guest.
-- Remaining publishing steps (not done here, by design): commit and push
-  this repository, then update the UmbraOS `course-registry.json` entry
-  (`python-foundations-to-engineering`: new commit flake reference, version
-  `0.1.2-dev` → release version, title/description for five lessons). Until
-  then the store installs the pinned 0.1.1 M01-only bundle. For local
-  end-to-end store testing before publishing, set
-  `UMBRA_COURSE_REGISTRY_FLAKE` to a flake whose `registry.json` entry for
-  this course id carries a `flake` reference to this checkout.
+- Publishing completed after the audit above: this repository was committed
+  and pushed as `f43bd40` ("Add M02 module and verify Studio store flow"), and
+  the UmbraOS registry entry was updated to that commit (version `0.1.2-dev`,
+  M01–M02 title/description) and pushed. Verified from the published refs
+  exactly as Studio fetches them: `nix build github:UmbralCouncil/UmbraOS#course-registry
+  --refresh` yields the new entry, and building its flake reference produces
+  the identical store path as the local build (5 lessons, 15 tasks,
+  `bin/microvm-run` present). This follow-up docs-only commit does not change
+  the bundle, so the pin remains accurate. For local end-to-end store testing
+  against unpublished work, set `UMBRA_COURSE_REGISTRY_FLAKE` to a flake whose
+  `registry.json` entry for this course id carries a `flake` reference to
+  this checkout.
