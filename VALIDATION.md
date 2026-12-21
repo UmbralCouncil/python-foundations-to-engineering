@@ -147,3 +147,38 @@ Verified against UmbraStudio's current Electron course-store flow
   against unpublished work, set `UMBRA_COURSE_REGISTRY_FLAKE` to a flake whose
   `registry.json` entry for this course id carries a `flake` reference to
   this checkout.
+
+## 0.1.2-dev M03 authoring — 2026-12-21
+
+- Module M03 follows the M01/M02 pattern: three lessons (`py-m03-l01`
+  boolean reasoning and decisions, `py-m03-l02` looping with purpose,
+  `py-m03-l03` algorithms and debugging habits), six objectives, nine
+  formative tasks with grader keys, an off-by-one exercise fixture
+  (`exercises/m03_broken.py`: `range(1, 10)` sums to 45 where 1..10
+  requires 55), worked solutions and a complete reference portfolio
+  (`solutions/m03.md`, `solutions/m03_reference/`).
+- `assessment-m03.md` defines ten independent artifacts mapped to all six
+  objectives (exclusive-branch classifiers with a boundary-crossing
+  revision, for/while summation pair, explicit-loop analyzers including an
+  absent-needle boundary, the repaired endpoint exercise, decision table,
+  loop trace, per-character trace, and a distinguishing test for the
+  index-1 counting defect). `tools/m03_check.py` recomputes categories,
+  sums, and match counts from printed lines only (11 checks); loop-choice
+  justification, traces, and taxonomy remain human-reviewed via
+  `review/m03-review-template.md`.
+- Thirty-two Python unit tests pass locally (23 prior plus nine M03 tests:
+  independent variants, boundary misclassification via `<=`, same-category
+  revision, off-by-one sum, unrepaired fixture, skipped-first-character
+  analyzer, non-terminating while bounded by timeout, review contract,
+  manifest objectives, reference portfolio). Lesson claims (returned
+  operands, range endpoints, counts) were re-derived against the
+  interpreter.
+- `nix flake check --offline --no-write-lock-file` passes on x86_64. The
+  bundle built with Studio's nix invocation carries an 8-lesson /
+  24-task manifest; Studio's own `validate_manifest`/`summarize` accept it
+  (temporary Rust test, removed afterwards; UmbraStudio tree unchanged).
+  Built materials contain all eight lessons, `assessment-m03.md`, and all
+  three checkers. A fresh x86_64 guest boots from the new bundle, and
+  inside the guest `m03_check.py` passes all 11 checks on the reference
+  portfolio. ARM64 runtime testing, independent academic review, and
+  learner/accessibility pilots remain outstanding, as for M01/M02.

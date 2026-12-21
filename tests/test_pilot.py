@@ -35,8 +35,9 @@ class PilotTests(unittest.TestCase):
         manifest = json.loads((ROOT / "manifest.json").read_text())
         self.assertEqual(manifest['requires'], [])
         self.assertEqual([l['id'] for l in manifest['lessons']],
-                         ['py-m01-l01', 'py-m01-l02', 'py-m02-l01', 'py-m02-l02', 'py-m02-l03'])
-        self.assertEqual(sum(len(l['tasks']) for l in manifest['lessons']), 15)
+                         ['py-m01-l01', 'py-m01-l02', 'py-m02-l01', 'py-m02-l02', 'py-m02-l03',
+                          'py-m03-l01', 'py-m03-l02', 'py-m03-l03'])
+        self.assertEqual(sum(len(l['tasks']) for l in manifest['lessons']), 24)
         self.assertLess((ROOT / 'manifest.json').stat().st_size, 2 * 1024 * 1024)
         for lesson in manifest['lessons']:
             self.assertTrue((ROOT / 'lessons' / (lesson['id'] + '.md')).is_file())

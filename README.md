@@ -1,11 +1,12 @@
-# Python: Foundations to Engineering — M01–M02 pilot
+# Python: Foundations to Engineering — M01–M03 pilot
 
-This public Course SDK bundle is the first five lessons (M01 and M02) of the
+This public Course SDK bundle is the first eight lessons (M01–M03) of the
 planned sixty-lesson course, not the complete program. The published registry
-pins version 0.1.2-dev (commit f43bd40, M01–M02) as a pilot; later worktree
-changes are unpublished until the registry pin is updated. It has no prerequisite
+pins M01–M02 as a pilot (0.1.2-dev at f43bd40); M03 in this worktree is
+unpublished until the registry pin is updated to include it. It has no prerequisite
 course and requires no AI. It covers computational thinking, first Python
-execution, values/types, expressions and text, with separately reviewed module
+execution, values/types, expressions, text, decisions, loops and debugging,
+with separately reviewed module
 assessments. It adds no Studio
 application code and is distributed independently from Studio's built-in Core.
 

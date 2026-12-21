@@ -84,6 +84,26 @@ attempt only), its review template in `review/m02-review-template.md`, and its
 defect fixture in `exercises/m02_broken.py` (a logic defect that runs but
 answers wrongly, complementing M01's syntax fixture).
 
+## M03 reference mapping
+
+M03 (decisions, loops, search/counting and debugging) follows the same
+pattern with three lessons and six objectives; its assessment is in the
+third lesson's VM (e.g. `py-m03-a`).
+
+| Objective | Teaching | Exercise and expected evidence | Assessment and checker |
+| --- | --- | --- | --- |
+| py-m03-l01-o1 | `lessons/py-m03-l01.md` exclusive chains and decision tables | Boundary table (12/13/17/18); classifier + boundary-crossing revision | `assessment-m03.md` / `tools/m03_check.py` verifies category/access/guest consistency; reviewer checks the chain |
+| py-m03-l01-o2 | Same lesson's `and`/`or` operand semantics | REPL predict-then-evaluate set (empty/non-empty operands) | Human rubric on `explanations.md`; checker verifies the `guest` line's returned operand |
+| py-m03-l02-o1 | `lessons/py-m03-l02.md` `for` vs `while` control | Same sum written both ways with stated reasons | Checker verifies totals; reviewer checks loop-choice justification in source |
+| py-m03-l02-o2 | Same lesson's state traces, empty range, termination progress | While trace; repaired endpoint exercise (`exercises/m03_broken.py`) | Checker verifies sums and repair; reviewer checks the termination argument |
+| py-m03-l03-o1 | `lessons/py-m03-l03.md` counting algorithm over text | Explicit-loop analyzer + absent-needle revision | Checker recomputes counts from printed text/needle; reviewer checks every-character iteration |
+| py-m03-l03-o2 | Same lesson's distinguishing-test method and error taxonomy | Index-1 defect hunt; repair justified by fails-before/passes-after + regression case | Human rubric on `diagnosis.md` |
+
+M03's worked reference is in `solutions/m03_reference/`, its review template
+in `review/m03-review-template.md`, and its defect fixture in
+`exercises/m03_broken.py` (an off-by-one logic defect: `range(1, 10)` sums
+to 45 where 1..10 requires 55).
+
 ## Validation sequence for each module
 
 1. Check the canonical ID/objective inventory and prerequisites against the
@@ -112,6 +132,8 @@ answers wrongly, complementing M01's syntax fixture).
 | Platform | Course SDK build and fresh x86_64 guest run; local offline script checks as UID 1000; text-only static help | Objective evidence/submission and retake record in Studio or an approved private workflow; full keyboard/Orca path; ARM64 runtime test |
 | M02 content (2026-12-21) | Three substantive lessons (py-m02-l01..l03); objective-aligned `assessment-m02.md`; `tools/m02_check.py` positive/faulty/timeout/symlink tests; reference portfolio passing behavior checks | Independent academic review; beginner comprehension pilot; calibrated scoring — same outstanding gates as M01 |
 | M02 platform (2026-12-21) | Manifest now carries five lessons/fifteen formative tasks; materials derivation includes `assessment-m02.md`; python test suite covers M02 contract | Fresh-guest bundle/boot revalidation for the M02 materials and ARM64 runtime test still required before production signoff |
+| M03 content (2026-12-21) | Three substantive lessons (py-m03-l01..l03); objective-aligned `assessment-m03.md`; `tools/m03_check.py` positive/faulty/timeout tests; reference portfolio passing behavior checks | Independent academic review; beginner comprehension pilot; calibrated scoring — same outstanding gates as M01/M02 |
+| M03 platform (2026-12-21) | Manifest carries eight lessons/twenty-four formative tasks; materials derivation includes `assessment-m03.md`; Studio validator + store-flow verified for the M02 bundle (see VALIDATION.md), M03 bundle re-verified at publish time | ARM64 runtime test, learner/accessibility pilots, and per-module guest revalidation at each publish remain outstanding |
 
 The M01 package may serve as an *engineering template* now. It becomes the
 production reference module only after both readiness columns are signed.

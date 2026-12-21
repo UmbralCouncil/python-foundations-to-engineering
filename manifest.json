@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "python-foundations-to-engineering",
   "version": "0.1.2-dev",
-  "title": "Python: Foundations to Engineering — M01–M02 Pilot",
-  "description": "Development build of M01–M02: computational thinking, first Python execution, values/types, expressions and text. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Five lessons, approximately ten learning hours plus two module assessments.",
+  "title": "Python: Foundations to Engineering — M01–M03 Pilot",
+  "description": "Development build of M01–M03: computational thinking, first Python execution, values/types, expressions, text, decisions, loops and debugging. Practice progress is tracked in Studio; independent competence requires reviewer assessment. Eight lessons, approximately sixteen learning hours plus three module assessments.",
   "requires": [],
   "lessons": [
     {
@@ -317,6 +317,195 @@
           "prompt": "What does \"ana\".upper() return?",
           "grader": "graders/py-m02-l03-upper.key",
           "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m02.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m03-l01",
+      "title": "Boolean reasoning and decisions",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m02-l03.",
+      "objectives": [
+        "Translate decision rules into exclusive branches.",
+        "Explain short-circuit evaluation and returned operands."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "boundary",
+          "concept": "Exclusive branches and boundaries\n\nAn if/elif/else chain runs only the first true branch. 18 is not < 18, so it reaches the else branch. Read the decision table in the lesson.",
+          "steps": [
+            "Read /opt/course/lessons/py-m03-l01.md with less. Build the boundary table for ages 12, 13, 17, 18 before answering.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l01.md"
+          ],
+          "prompt": "Using <13 child, <18 teen, else adult: what category is age 18?",
+          "grader": "graders/py-m03-l01-boundary.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "shortcircuit",
+          "concept": "Short-circuit or returns an operand\n\n\"\" is falsy, so \"\" or \"guest\" evaluates and returns the right-hand operand.",
+          "steps": [
+            "In the REPL, evaluate \"\" or \"guest\" and \"Ana\" or \"guest\" and name the returned-operand rule.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l01.md"
+          ],
+          "prompt": "Evaluate \"\" or \"guest\".",
+          "grader": "graders/py-m03-l01-shortcircuit.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "operand",
+          "concept": "And returns the last operand when all are truthy\n\n\"Ana\" and \"welcome\" returns \"welcome\", not a boolean.",
+          "steps": [
+            "Evaluate the and/or operand set in the REPL and record value and type for each.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l01.md"
+          ],
+          "prompt": "Evaluate \"Ana\" and \"welcome\".",
+          "grader": "graders/py-m03-l01-operand.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m03-l02",
+      "title": "Looping with purpose",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m03-l01.",
+      "objectives": [
+        "Select a for or while loop with a reason.",
+        "Trace loop state and repair termination errors."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "range",
+          "concept": "Range endpoints are exclusive\n\nrange(1, 10) yields 1..9: nine values. The stop value is never yielded.",
+          "steps": [
+            "Read /opt/course/lessons/py-m03-l02.md with less. Predict len(range(1, 10)) before evaluating.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l02.md"
+          ],
+          "prompt": "How many values does range(1, 10) yield?",
+          "grader": "graders/py-m03-l02-range.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "sum",
+          "concept": "Trace a running total\n\nTrace loop state one row per iteration: loop variable and accumulator before and after.",
+          "steps": [
+            "Copy /opt/course/exercises/m03_broken.py to ~/work/broken.py, run it, predict the correct total, then repair the endpoint.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l02.md"
+          ],
+          "prompt": "A loop sums i for i in range(1, 5). What is the total?",
+          "grader": "graders/py-m03-l02-sum.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "termination",
+          "concept": "While loops need progress\n\nA while loop whose body never changes the condition does not terminate. The increment toward falsity is the termination proof.",
+          "steps": [
+            "In the REPL (Ctrl+C ready), predict the effect of a while loop with no increment, then interrupt it.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l02.md"
+          ],
+          "prompt": "True or false: while n <= 10 with no change to n loops forever.",
+          "grader": "graders/py-m03-l02-termination.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        }
+      ]
+    },
+    {
+      "id": "py-m03-l03",
+      "title": "Algorithms and debugging habits",
+      "overview": "Beginner • approximately two hours, including practice. No AI required. Prerequisite: py-m03-l02. The M03 assessment is done in this lesson's VM.",
+      "objectives": [
+        "Develop a simple search or counting algorithm.",
+        "Use a reproducible failing case to justify a correction."
+      ],
+      "vm": {
+        "base": "debian-lab",
+        "mem_mb": 2048,
+        "vcpus": 2,
+        "targets": [],
+        "network": "none"
+      },
+      "tasks": [
+        {
+          "id": "count",
+          "concept": "Count every character\n\nThe counting loop examines each position and increments matches on equality. Trace state per character before coding.",
+          "steps": [
+            "Read /opt/course/lessons/py-m03-l03.md with less. Trace \"mississippi\" / \"s\" by hand, then run the analyzer.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l03.md"
+          ],
+          "prompt": "How many times does \"s\" occur in \"mississippi\"?",
+          "grader": "graders/py-m03-l03-count.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "absent",
+          "concept": "Absent needle is a boundary result\n\nmatches = 0 and found: no is a correct terminating outcome, not an error.",
+          "steps": [
+            "Build ~/work/analyzer.py per the lesson, then a revised version with an absent needle.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l03.md"
+          ],
+          "prompt": "How many times does \"z\" occur in \"desk\"?",
+          "grader": "graders/py-m03-l03-absent.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
+          "attempts": 100
+        },
+        {
+          "id": "category",
+          "concept": "Syntax, runtime, or logic\n\nA program that runs cleanly but answers wrongly has a logic defect; repair the algorithm state, not the printout.",
+          "steps": [
+            "Construct the smallest distinguishing test for the index-1 counting defect and record expected vs faulty output.",
+            "Keep your reasoning and artifact for the module review. Static hints and reviewed solutions are available locally."
+          ],
+          "commands": [
+            "less /opt/course/lessons/py-m03-l03.md"
+          ],
+          "prompt": "A counting loop skips the first character and undercounts. Syntax, runtime, or logic?",
+          "grader": "graders/py-m03-l03-category.key",
+          "rubric": "Formative text check only. Compare the expected observation; do not interpret this task flag as independent competency. Academic criteria are in assessment-m03.md.",
           "attempts": 100
         }
       ]
